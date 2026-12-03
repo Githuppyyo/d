@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dijitalleşme: Faydalar ve Zararlar</title>
+<style>
+  :root { --bg:#0b0d12; --surface:#131720; --surface-2:#1a1f2b; --border:#252b3a; --text:#e6e9f0; --muted:#8b93a7; --accent:#4fd1c5; --accent-2:#7aa2ff; --danger:#f28b82; --ok:#81c995; color-scheme:dark; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; scroll-padding-top:72px; }
+  body { font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; padding-top:env(safe-area-inset-top,0px); }
+  a { color:var(--accent); text-decoration:none; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  nav { position:sticky; top:0; z-index:10; background:rgba(11,13,18,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .logo { font-weight:700; letter-spacing:.02em; } .logo span { color:var(--accent); }
+  nav ul { list-style:none; display:flex; gap:20px; font-size:14px; } nav ul a { color:var(--muted); } nav ul a:hover { color:var(--text); }
+  .hero { padding:96px 0 72px; position:relative; overflow:hidden; }
+  .hero:before { content:""; position:absolute; inset:-20% -10% auto auto; width:520px; height:520px; background:radial-gradient(circle,rgba(79,209,197,.18),transparent 65%); pointer-events:none; }
+  .eyebrow { display:inline-block; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border:1px solid var(--border); padding:6px 12px; border-radius:999px; margin-bottom:24px; }
+  h1 { font-size:clamp(36px,6vw,64px); line-height:1.1; letter-spacing:-.02em; max-width:780px; } h1 em { font-style:normal; color:var(--accent); }
+  .lead { color:var(--muted); font-size:18px; max-width:680px; margin-top:24px; }
+  .hero-art { margin-top:56px; width:100%; height:auto; }
+  section { padding:88px 0; border-top:1px solid var(--border); }
+  .label { font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
+  h2 { font-size:clamp(28px,4vw,40px); line-height:1.2; letter-spacing:-.01em; margin-bottom:20px; } h3 { font-size:19px; margin-bottom:8px; }
+  p+p { margin-top:14px; } .muted { color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:40px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px; transition:border-color .2s,transform .2s; }
+  .card:hover { border-color:#353d52; transform:translateY(-2px); }
+  .icon { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; background:var(--surface-2); margin-bottom:16px; }
+  .icon svg { width:20px; height:20px; stroke:var(--accent); fill:none; stroke-width:1.8; } .card.neg .icon svg { stroke:var(--danger); } .card p { color:var(--muted); font-size:15px; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:40px; }
+  @media(max-width:760px) { .split { grid-template-columns:1fr; } nav ul { display:none; } }
+  .panel { border-radius:20px; padding:32px; border:1px solid var(--border); background:var(--surface); } .panel.pos { border-top:3px solid var(--ok); } .panel.neg { border-top:3px solid var(--danger); } .panel h3 { font-size:22px; margin-bottom:16px; }
+  .panel ul { list-style:none; display:grid; gap:14px; } .panel li { padding-left:22px; position:relative; color:#c6ccd9; font-size:15px; }
+  .panel li:before { content:""; position:absolute; left:0; top:10px; width:8px; height:8px; border-radius:50%; } .pos li:before { background:var(--ok); } .neg li:before { background:var(--danger); }
+  .timeline { margin-top:40px; display:grid; gap:0; border-left:1px solid var(--border); margin-left:8px; } .step { position:relative; padding:0 0 36px 32px; }
+  .step:before { content:""; position:absolute; left:-6px; top:6px; width:11px; height:11px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--bg); }
+  .step .year { font-size:13px; color:var(--accent); letter-spacing:.08em; } .step p { color:var(--muted); margin-top:4px; }
+  .balance { margin-top:40px; } .balance-bar { display:flex; height:14px; border-radius:999px; overflow:hidden; border:1px solid var(--border); } .balance-bar .a,.balance-bar .b { width:50%; } .balance-bar .a { background:var(--ok); } .balance-bar .b { background:var(--danger); }
+  .balance-labels { display:flex; justify-content:space-between; margin-top:10px; font-size:14px; color:var(--muted); }
+  blockquote { border-left:3px solid var(--accent); padding:8px 0 8px 24px; font-size:22px; line-height:1.5; color:var(--text); margin-top:32px; }
+  footer { border-top:1px solid var(--border); padding:32px 0; color:var(--muted); font-size:14px; } footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .card { transition:none; } }
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="logo">Dijital<span>leşme</span></div><ul><li><a href="#giris">Giriş</a></li><li><a href="#faydalar">Faydalar</a></li><li><a href="#zararlar">Zararlar</a></li><li><a href="#tarihce">Süreç</a></li><li><a href="#denge">Sonuç</a></li></ul></div></nav>
+<header class="hero" id="giris"><div class="wrap"><span class="eyebrow">Teknoloji ve Toplum</span><h1>Dijitalleşme: <em>Kolaylık</em> ile <em>bedel</em> arasında bir denge</h1><p class="lead">Dijital teknolojiler hayatımızın her alanını dönüştürdü. Bu sunum, dijitalleşmenin insana sağladığı imkânları ve beraberinde getirdiği riskleri birlikte inceliyor.</p>
+<svg class="hero-art" viewBox="0 0 900 260" role="img" aria-label="Birbirine bağlı düğümlerden oluşan ağ görseli"><g stroke="#252b3a" stroke-width="1.5"><line x1="120" y1="130" x2="300" y2="60"/><line x1="120" y1="130" x2="300" y2="200"/><line x1="300" y1="60" x2="450" y2="130"/><line x1="300" y1="200" x2="450" y2="130"/><line x1="450" y1="130" x2="600" y2="50"/><line x1="450" y1="130" x2="600" y2="210"/><line x1="600" y1="50" x2="780" y2="130"/><line x1="600" y1="210" x2="780" y2="130"/><line x1="450" y1="130" x2="780" y2="130" stroke="#4fd1c5" stroke-opacity=".5"/></g><g><circle cx="120" cy="130" r="8" fill="#4fd1c5"/><circle cx="300" cy="60" r="6" fill="#7aa2ff"/><circle cx="300" cy="200" r="6" fill="#7aa2ff"/><circle cx="450" cy="130" r="11" fill="#4fd1c5"/><circle cx="600" cy="50" r="6" fill="#f28b82"/><circle cx="600" cy="210" r="6" fill="#f28b82"/><circle cx="780" cy="130" r="8" fill="#4fd1c5"/></g></svg></div></header>
+<section id="faydalar"><div class="wrap"><div class="label">Bölüm 01</div><h2>Dijitalleşmenin faydaları</h2><p class="muted">Dijital dönüşüm, zamanı, mesafeyi ve bilgiye erişimi köklü biçimde değiştirdi.</p><div class="grid">
+<div class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Zaman tasarrufu</h3><p>Bankacılık, alışveriş ve belge işlemleri birkaç dakikada, evden çıkmadan tamamlanabiliyor.</p></div>
+<div class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div><h3>Bilgiye erişim</h3><p>Dünyanın dört bir yanındaki kaynaklara, kütüphanelere ve eğitim materyallerine herkes ulaşabiliyor.</p></div>
+<div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M9 17v3M15 17v3M7 20h10"/></svg></div><h3>Uzaktan eğitim ve çalışma</h3><p>Mesafe engeli azaldı; eğitim ve iş hayatı esnekleşerek coğrafi sınırların ötesine taşındı.</p></div>
+<div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Sağlık hizmetleri</h3><p>Teşhis, uzaktan danışma ve sağlık kayıtlarının dijital ortamda tutulması hayat kurtarabiliyor.</p></div>
+<div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></div><h3>Verimlilik</h3><p>Otomasyon ve veri analizi, üretimde hata oranını düşürüp kaynakların daha iyi kullanılmasını sağlıyor.</p></div>
+<div class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M14 19c0-2 1.5-3.5 3.5-3.5S21 17 21 19"/></svg></div><h3>Sosyal bağlantı</h3><p>Aynı ilgiyi paylaşan insanlar, coğrafyadan bağımsız olarak bir araya gelip topluluk kurabiliyor.</p></div></div></div></section>
+<section id="zararlar"><div class="wrap"><div class="label">Bölüm 02</div><h2>Dijitalleşmenin zararları</h2><p class="muted">Her büyük dönüşüm gibi dijitalleşmenin de gölge yönleri var. Bunları görmek, teknolojiyi bilinçli kullanmanın ilk adımı.</p><div class="grid">
+<div class="card neg"><div class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><h3>Mahremiyet kaybı</h3><p>Kişisel verilerin toplanması ve izlenmesi, bireylerin özel hayatını ticari ve siyasi çıkarlar için görünür kılabiliyor.</p></div>
+<div class="card neg"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div><h3>Dijital eşitsizlik</h3><p>İnternete ve cihaza erişimi olmayanlar, eğitim ve kamu hizmetlerinde geride kalma riskiyle karşı karşıya.</p></div>
+<div class="card neg"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1116 0"/><path d="M12 12l4 4"/></svg></div><h3>Dikkat dağınıklığı</h3><p>Sürekli bildirimler ve kısa içerik akışları odaklanmayı zorlaştırıyor, derin düşünmeyi azaltıyor.</p></div>
+<div class="card neg"><div class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6l4 4v10a4 4 0 01-4 4H9a4 4 0 01-4-4V7a4 4 0 014-4z"/><path d="M9 13h6M9 17h4"/></svg></div><h3>Yanlış bilgi</h3><p>Doğrulanmadan yayılan içerikler, kamuoyunu yanıltabiliyor ve güveni zedeleyebiliyor.</p></div>
+<div class="card neg"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 15c1-2 2.5-3 4-3s3 1 4 3M9 9h.01M15 9h.01"/></svg></div><h3>Ruh sağlığı</h3><p>Aşırı ekran kullanımı, karşılaştırma kaygısı ve sosyal medya bağımlılığı; uyku ve özgüven üzerinde olumsuz etki yapabiliyor.</p></div>
+<div class="card neg"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 6h16v8H4z"/><path d="M8 18h8M12 14v4"/></svg></div><h3>Güvenlik tehditleri</h3><p>Siber saldırılar, kimlik hırsızlığı ve dolandırıcılık, dijital dünyanın yeni ve sürekli gelişen riskleri.</p></div></div></div></section>
+<section id="tarihce"><div class="wrap"><div class="label">Bölüm 03</div><h2>Kısa bir dönüşüm yolculuğu</h2><p class="muted">Dijitalleşme tek bir anda olmadı; onyıllar içinde adım adım gelişti.</p><div class="timeline">
+<div class="step"><div class="year">1940–1960</div><h3>Bilgisayarların doğuşu</h3><p>İlk elektronik hesaplayıcılar büyük binaları dolduruyor, yalnızca askeri ve bilimsel alanlarda kullanılıyordu.</p></div>
+<div class="step"><div class="year">1980–1990</div><h3>Kişisel bilgisayar çağı</h3><p>Bilgisayarlar evlere ve ofislere girerek bireysel kullanımın yolunu açtı.</p></div>
+<div class="step"><div class="year">1990–2000</div><h3>İnternetin yaygınlaşması</h3><p>Web ile birlikte bilgi paylaşımı küresel bir ölçeğe ulaştı ve iletişimin doğası değişti.</p></div>
+<div class="step"><div class="year">2000–2010</div><h3>Sosyal ağlar ve mobil</h3><p>Akıllı telefonlar ve sosyal platformlar, dijital hayatı cebimize ve günlük rutinimize taşıdı.</p></div>
+<div class="step"><div class="year">2010 sonrası</div><h3>Veri ve yapay zekâ</h3><p>Büyük veri, bulut bilişim ve yapay zekâ; kararların, üretimin ve hizmetlerin nasıl şekillendiğini yeniden tanımlıyor.</p></div></div></div></section>
+<section id="denge"><div class="wrap"><div class="label">Bölüm 04</div><h2>Sonuç: Teknoloji bir araçtır</h2><p class="muted">Dijitalleşmenin değeri, onu nasıl kullandığımıza bağlı. Fayda ve zarar, aynı aracın iki farklı yüzü olabilir.</p><div class="split">
+<div class="panel pos"><h3>Yapılabilecekler</h3><ul><li>Dijital okuryazarlık eğitimini her yaşta desteklemek</li><li>Ekran süresini ve bildirimleri bilinçli yönetmek</li><li>Kaynakları doğrulamayı bir alışkanlık haline getirmek</li><li>Teknolojiye erişimi herkes için eşit hale getirmek</li></ul></div>
+<div class="panel neg"><h3>Dikkat edilmesi gerekenler</h3><ul><li>Kişisel verilerin paylaşımını gereksiz yere genişletmemek</li><li>Teknolojinin insan ilişkilerinin yerini almasına izin vermemek</li><li>Çevrimdışı zamanı ve dinlenmeyi korumak</li><li>Etik ve sorumluluk ilkelerini yapay zekâ çağında da savunmak</li></ul></div></div>
+<div class="balance"><div class="balance-bar" aria-hidden="true"><div class="a"></div><div class="b"></div></div><div class="balance-labels"><span>Fırsatlar</span><span>Riskler</span></div></div>
+<blockquote>Teknoloji insanı yönlendirmeden, insanın teknolojiyi yönlendirmesi en sağlıklı yoldur.</blockquote></div></section>
+<footer><div class="wrap"><span>Dijitalleşme: Faydalar ve Zararlar</span><span>Teknoloji ve Toplum · Sunum</span></div></footer>
+</body></html>
