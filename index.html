@@ -161,16 +161,6 @@ footer:before { content:""; position:absolute; top:0; left:-35%; width:35%; heig
   const nav = document.querySelector('nav');
   const timeline = document.querySelector('.timeline');
   const balanceBar = document.querySelector('.balance-bar');
-  if (balanceBar) {
-    if (reduceMotion) balanceBar.classList.add('is-filled');
-    else {
-      const balanceObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-        if (entry.isIntersecting) balanceBar.classList.add('is-filled');
-        else balanceBar.classList.remove('is-filled');
-      }), {threshold:.65});
-      balanceObserver.observe(balanceBar);
-    }
-  }
   const animated = document.querySelectorAll('.hero .eyebrow,.hero h1,.hero .lead,.hero-art,section .label,section h2,section > .wrap > p,.card,.panel,.step,.balance,blockquote,footer .wrap');
   animated.forEach((el,i) => {
     el.classList.add('reveal');
@@ -180,11 +170,19 @@ footer:before { content:""; position:absolute; top:0; left:-35%; width:35%; heig
   // Replay whenever an element leaves and re-enters the viewport.
   if (!reduceMotion && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('is-visible');
-      else entry.target.classList.remove('is-visible');
-    }), {threshold:.14,rootMargin:'0px 0px -5% 0px'});
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        if (entry.target.classList.contains('balance') && balanceBar) balanceBar.classList.add('is-filled');
+      } else {
+        entry.target.classList.remove('is-visible');
+        if (entry.target.classList.contains('balance') && balanceBar) balanceBar.classList.remove('is-filled');
+      }
+    }), {threshold:.06,rootMargin:'0px 0px 0px 0px'});
     animated.forEach(el => observer.observe(el));
-  } else animated.forEach(el => el.classList.add('is-visible'));
+  } else {
+    animated.forEach(el => el.classList.add('is-visible'));
+    if (balanceBar) balanceBar.classList.add('is-filled');
+  }
   document.querySelectorAll('.card').forEach(card => card.addEventListener('pointermove',e => {
     const r=card.getBoundingClientRect();
     card.style.setProperty('--mx',(e.clientX-r.left)+'px');
