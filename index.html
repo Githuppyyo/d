@@ -38,13 +38,30 @@
   .timeline { margin-top:40px; display:grid; gap:0; border-left:1px solid var(--border); margin-left:8px; } .step { position:relative; padding:0 0 36px 32px; }
   .step:before { content:""; position:absolute; left:-6px; top:6px; width:11px; height:11px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--bg); }
   .step .year { font-size:13px; color:var(--accent); letter-spacing:.08em; } .step p { color:var(--muted); margin-top:4px; }
-  .balance { margin-top:40px; } .balance-bar { display:flex; height:14px; border-radius:999px; overflow:hidden; border:1px solid var(--border); } .balance-bar .a,.balance-bar .b { width:50%; } .balance-bar .a { background:var(--ok); } .balance-bar .b { background:var(--danger); }
+  .balance { margin-top:40px; } .balance-bar { display:flex; height:14px; border-radius:999px; overflow:hidden; border:1px solid var(--border); } .balance-bar { position:relative; isolation:isolate; }
+  .balance-bar .a,.balance-bar .b { position:absolute; top:0; bottom:0; width:0; transition:none; }
+  .balance-bar .a { left:0; background:linear-gradient(90deg,#4eaa79,var(--ok)); border-radius:999px 0 0 999px; transform-origin:left center; }
+  .balance-bar .b { right:0; background:linear-gradient(270deg,#d76e70,var(--danger)); border-radius:0 999px 999px 0; transform-origin:right center; }
+  .balance-bar.is-filled .a { animation:opportunityFill 1.65s cubic-bezier(.16,1,.3,1) .18s forwards; }
+  .balance-bar.is-filled .b { animation:riskFill 1.65s cubic-bezier(.16,1,.3,1) .42s forwards; }
+  .balance-bar.is-filled .a { z-index:1; }
+  .balance-bar.is-filled .b { z-index:2; }
+  .balance-bar.is-filled:before { content:""; position:absolute; z-index:3; left:50%; top:50%; width:0; height:5px; border-radius:99px; transform:translate(-50%,-50%); background:rgba(255,255,255,.8); filter:blur(3px); animation:balanceMerge .7s cubic-bezier(.16,1,.3,1) 2.15s forwards; pointer-events:none; }
+  .balance-bar.is-filled:after { content:""; position:absolute; z-index:4; left:50%; top:50%; width:0; height:0; border-radius:50%; transform:translate(-50%,-50%); background:#fff; box-shadow:0 0 18px 7px rgba(255,255,255,.65),0 0 38px 12px rgba(79,209,197,.3); animation:balanceSpark .65s ease-out 2.18s forwards; pointer-events:none; }
+  @keyframes opportunityFill { 0%{width:0} 78%{width:54%} 100%{width:52%} }
+  @keyframes riskFill { 0%{width:0} 78%{width:54%} 100%{width:52%} }
+  @keyframes balanceMerge { 0%{width:0;opacity:0} 35%{opacity:1} 100%{width:18%;opacity:0} }
+  @keyframes balanceSpark { 0%{width:0;height:0;opacity:0} 35%{width:9px;height:9px;opacity:1} 100%{width:34px;height:34px;opacity:0} }
   .balance-labels { display:flex; justify-content:space-between; margin-top:10px; font-size:14px; color:var(--muted); }
   blockquote { border-left:3px solid var(--accent); padding:8px 0 8px 24px; font-size:22px; line-height:1.5; color:var(--text); margin-top:32px; }
   footer { border-top:1px solid var(--border); padding:32px 0; color:var(--muted); font-size:14px; } footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
   @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .card { transition:none; } }
 
-/* === PREMIUM MOTION LAYER === */
+/* Keep the presentation tactile without allowing accidental text highlighting. */
+  html,body,body * { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  input,textarea,[contenteditable="true"],[contenteditable="true"] * { -webkit-user-select:text; user-select:text; }
+  a,button { -webkit-tap-highlight-color:transparent; }
+  /* === PREMIUM MOTION LAYER === */
 :root { --motion-ease:cubic-bezier(.22,1,.36,1); }
 body { overflow-x:hidden; }
 nav { transition:background .35s ease, box-shadow .35s ease; }
@@ -143,6 +160,17 @@ footer:before { content:""; position:absolute; top:0; left:-35%; width:35%; heig
   const progress = document.querySelector('.scroll-progress span');
   const nav = document.querySelector('nav');
   const timeline = document.querySelector('.timeline');
+  const balanceBar = document.querySelector('.balance-bar');
+  if (balanceBar) {
+    if (reduceMotion) balanceBar.classList.add('is-filled');
+    else {
+      const balanceObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) balanceBar.classList.add('is-filled');
+        else balanceBar.classList.remove('is-filled');
+      }), {threshold:.65});
+      balanceObserver.observe(balanceBar);
+    }
+  }
   const animated = document.querySelectorAll('.hero .eyebrow,.hero h1,.hero .lead,.hero-art,section .label,section h2,section > .wrap > p,.card,.panel,.step,.balance,blockquote,footer .wrap');
   animated.forEach((el,i) => {
     el.classList.add('reveal');
